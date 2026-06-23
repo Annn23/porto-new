@@ -1,0 +1,365 @@
+<%- include('partials/header') %>
+
+  <!-- Floating particles background -->
+  <div class="particles" id="particles"></div>
+
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="container hero-container">
+      <div class="hero-content">
+        <p class="hero-greeting">
+          <span class="greeting-line"></span>
+          Hello, I'm
+        </p>
+        <h1 class="hero-name"><%= data.name %></h1>
+        <h2 class="hero-title">
+          <span class="typed-text" id="typed-text"></span>
+          <span class="cursor">|</span>
+        </h2>
+        <p class="hero-description"><%= data.summary.substring(0, 200) %>...</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">
+            <i data-lucide="send"></i>
+            Get in Touch
+          </a>
+          <a href="#experience" class="btn btn-outline">
+            <i data-lucide="briefcase"></i>
+            View Experience
+          </a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat">
+            <span class="stat-number" data-count="10">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">IoT Systems Built</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-count="20">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Modules Validated</span>
+          </div>
+          <div class="stat">
+            <span class="stat-number" data-count="80">0</span><span class="stat-plus">+</span>
+            <span class="stat-label">Students Assisted</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="image-wrapper">
+          <div class="image-glow"></div>
+          <img src="/images/profile.jpg" alt="<%= data.name %>" class="profile-photo" />
+          <div class="image-border"></div>
+        </div>
+        <div class="floating-badge badge-1">
+          <i data-lucide="cpu"></i>
+          <span>IoT Expert</span>
+        </div>
+        <div class="floating-badge badge-2">
+          <i data-lucide="zap"></i>
+          <span>95% Efficiency</span>
+        </div>
+        <div class="floating-badge badge-3">
+          <i data-lucide="award"></i>
+          <span>GPA 3.80</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span>Scroll Down</span>
+      <div class="scroll-arrow">
+        <i data-lucide="chevrons-down"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ABOUT ==================== -->
+  <section class="section about" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">About Me</span>
+        <h2 class="section-title">Know Who I Am</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="about-grid reveal">
+        <div class="about-text">
+          <p><%= data.summary %></p>
+          <p>Recognized for being <strong>disciplined</strong>, <strong>dedicated</strong>, and <strong>quick to learn new skills</strong>. Passionate about bridging the gap between theoretical physics and practical engineering applications.</p>
+          <div class="about-info">
+            <div class="info-item">
+              <i data-lucide="map-pin"></i>
+              <span><%= data.address %></span>
+            </div>
+            <div class="info-item">
+              <i data-lucide="mail"></i>
+              <span><%= data.email %></span>
+            </div>
+            <div class="info-item">
+              <i data-lucide="phone"></i>
+              <span><%= data.phone %></span>
+            </div>
+          </div>
+        </div>
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <div class="highlight-icon">
+              <i data-lucide="target"></i>
+            </div>
+            <h3>2+ Years</h3>
+            <p>Professional Experience in IoT & Instrumentation</p>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">
+              <i data-lucide="graduation-cap"></i>
+            </div>
+            <h3>3.80 GPA</h3>
+            <p>Bachelor of Science — Universitas Negeri Malang</p>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">
+              <i data-lucide="trophy"></i>
+            </div>
+            <h3>100%</h3>
+            <p>On-time Project Completion Rate</p>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon">
+              <i data-lucide="users"></i>
+            </div>
+            <h3>80+</h3>
+            <p>Students Mentored as Lab Assistant</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SKILLS ==================== -->
+  <section class="section skills" id="skills">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Skills</span>
+        <h2 class="section-title">What I'm Good At</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="skills-grid reveal">
+        <% data.skills.forEach((skill, index) => { %>
+        <div class="skill-card" style="--delay: <%= index * 0.08 %>s">
+          <div class="skill-icon">
+            <i data-lucide="<%= skill.icon %>"></i>
+          </div>
+          <h3 class="skill-name"><%= skill.name %></h3>
+          <div class="skill-bar-wrapper">
+            <div class="skill-bar">
+              <div class="skill-progress" data-progress="<%= skill.level %>"></div>
+            </div>
+            <span class="skill-percent"><%= skill.level %>%</span>
+          </div>
+        </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EXPERIENCE ==================== -->
+  <section class="section experience" id="experience">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Experience</span>
+        <h2 class="section-title">Where I've Worked</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="timeline">
+        <% data.experiences.forEach((exp, index) => { %>
+        <div class="timeline-item reveal <%= index % 2 === 0 ? 'left' : 'right' %>">
+          <div class="timeline-dot">
+            <i data-lucide="briefcase"></i>
+          </div>
+          <div class="timeline-card">
+            <div class="timeline-header">
+              <div>
+                <h3 class="timeline-company"><%= exp.company %></h3>
+                <p class="timeline-role"><%= exp.role %></p>
+                <span class="timeline-field"><%= exp.field %></span>
+              </div>
+              <div class="timeline-meta">
+                <span class="timeline-period">
+                  <i data-lucide="calendar"></i>
+                  <%= exp.period %>
+                </span>
+                <span class="timeline-location">
+                  <i data-lucide="map-pin"></i>
+                  <%= exp.location %>
+                </span>
+              </div>
+            </div>
+            <ul class="timeline-points">
+              <% exp.points.forEach(point => { %>
+              <li>
+                <i data-lucide="check-circle-2"></i>
+                <span><%= point %></span>
+              </li>
+              <% }); %>
+            </ul>
+          </div>
+        </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== EDUCATION ==================== -->
+  <section class="section education" id="education">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Education</span>
+        <h2 class="section-title">My Academic Journey</h2>
+        <div class="section-line"></div>
+      </div>
+      <div class="education-grid">
+        <% data.education.forEach((edu, index) => { %>
+        <div class="education-card reveal" style="--delay: <%= index * 0.15 %>s">
+          <div class="edu-icon">
+            <i data-lucide="graduation-cap"></i>
+          </div>
+          <div class="edu-period">
+            <i data-lucide="calendar"></i>
+            <%= edu.period %>
+          </div>
+          <h3 class="edu-school"><%= edu.school %></h3>
+          <p class="edu-location">
+            <i data-lucide="map-pin"></i>
+            <%= edu.location %>
+          </p>
+          <p class="edu-degree"><%= edu.degree %></p>
+          <div class="edu-gpa">
+            <span class="gpa-label">GPA</span>
+            <span class="gpa-value"><%= edu.gpa %></span>
+          </div>
+          <p class="edu-detail"><%= edu.detail %></p>
+        </div>
+        <% }); %>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ORGANIZATION ==================== -->
+  <section class="section organization" id="organization">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Organization</span>
+        <h2 class="section-title">Leadership & Activities</h2>
+        <div class="section-line"></div>
+      </div>
+      <% data.organizations.forEach(org => { %>
+      <div class="org-card reveal">
+        <div class="org-header">
+          <div class="org-icon">
+            <i data-lucide="users"></i>
+          </div>
+          <div>
+            <h3 class="org-name"><%= org.org %></h3>
+            <p class="org-role"><%= org.role %></p>
+            <div class="org-meta">
+              <span><i data-lucide="calendar"></i> <%= org.period %></span>
+              <span><i data-lucide="map-pin"></i> <%= org.location %></span>
+            </div>
+          </div>
+        </div>
+        <ul class="org-points">
+          <% org.points.forEach(point => { %>
+          <li>
+            <i data-lucide="arrow-right-circle"></i>
+            <span><%= point %></span>
+          </li>
+          <% }); %>
+        </ul>
+      </div>
+      <% }); %>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="section contact" id="contact">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Contact</span>
+        <h2 class="section-title">Get In Touch</h2>
+        <div class="section-line"></div>
+        <p class="section-subtitle">I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions.</p>
+      </div>
+      <div class="contact-grid reveal">
+        <div class="contact-info">
+          <a href="mailto:<%= data.email %>" class="contact-card contact-card-link" aria-label="Send Email">
+            <div class="contact-icon">
+              <i data-lucide="mail"></i>
+            </div>
+            <div>
+              <h4>Email</h4>
+              <span><%= data.email %></span>
+            </div>
+            <div class="contact-card-arrow">
+              <i data-lucide="external-link"></i>
+            </div>
+          </a>
+          <a href="<%= data.whatsapp %>" target="_blank" rel="noopener" class="contact-card contact-card-link" aria-label="Chat on WhatsApp">
+            <div class="contact-icon">
+              <i data-lucide="message-circle"></i>
+            </div>
+            <div>
+              <h4>WhatsApp</h4>
+              <span><%= data.phone %></span>
+            </div>
+            <div class="contact-card-arrow">
+              <i data-lucide="external-link"></i>
+            </div>
+          </a>
+          <a href="<%= data.linkedin %>" target="_blank" rel="noopener" class="contact-card contact-card-link" aria-label="LinkedIn Profile">
+            <div class="contact-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </div>
+            <div>
+              <h4>LinkedIn</h4>
+              <span>Connect on LinkedIn</span>
+            </div>
+            <div class="contact-card-arrow">
+              <i data-lucide="external-link"></i>
+            </div>
+          </a>
+          <a href="<%= data.maps %>" target="_blank" rel="noopener" class="contact-card contact-card-link" aria-label="View on Google Maps">
+            <div class="contact-icon">
+              <i data-lucide="map-pin"></i>
+            </div>
+            <div>
+              <h4>Location</h4>
+              <span><%= data.address %></span>
+            </div>
+            <div class="contact-card-arrow">
+              <i data-lucide="external-link"></i>
+            </div>
+          </a>
+        </div>
+        <form class="contact-form" id="contact-form">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group">
+            <label for="subject">Subject</label>
+            <input type="text" id="subject" name="subject" placeholder="What's this about?" required />
+          </div>
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" placeholder="Tell me about your project..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full">
+            <i data-lucide="send"></i>
+            Send Message
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+<%- include('partials/footer') %>

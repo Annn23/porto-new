@@ -1,0 +1,16 @@
+{
+  "name": "portfolio-anugerah",
+  "version": "1.0.0",
+  "description": "Portfolio Website - Anugerah Agung Dwi Putra",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.0",
+    "ejs": "^3.1.10"
+  },
+  "author": "Anugerah Agung Dwi Putra",
+  "license": "MIT"
+}

@@ -1,0 +1,63 @@
+  <!-- Footer -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <a href="#hero" class="footer-logo">
+            <span class="logo-bracket">&lt;</span>AAD<span class="logo-bracket">/&gt;</span>
+          </a>
+          <p class="footer-tagline"><%= data.tagline %></p>
+        </div>
+        <div class="footer-links">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-social">
+          <h4>Connect</h4>
+          <div class="social-links">
+            <a href="<%= data.whatsapp %>" target="_blank" rel="noopener" class="social-link" aria-label="WhatsApp" title="Chat on WhatsApp">
+              <i data-lucide="message-circle"></i>
+            </a>
+            <a href="mailto:<%= data.email %>" class="social-link" aria-label="Email" title="Send Email">
+              <i data-lucide="mail"></i>
+            </a>
+            <a href="tel:<%= data.phone %>" class="social-link" aria-label="Phone" title="Call Phone">
+              <i data-lucide="phone"></i>
+            </a>
+            <a href="<%= data.linkedin %>" target="_blank" rel="noopener" class="social-link" aria-label="LinkedIn" title="LinkedIn Profile">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a href="<%= data.portfolio %>" target="_blank" rel="noopener" class="social-link" aria-label="Portfolio" title="View Portfolio">
+              <i data-lucide="globe"></i>
+            </a>
+            <a href="<%= data.maps %>" target="_blank" rel="noopener" class="social-link" aria-label="Location" title="View on Google Maps">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 <%= data.name %>. All rights reserved.</p>
+        <p class="footer-made">Made with <span class="heart">♥</span> using Node.js</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">
+    <i data-lucide="chevron-up"></i>
+  </button>
+
+  <!-- Scripts -->
+  <script src="/js/main.js"></script>
+  <script>
+    lucide.createIcons();
+  </script>
+</body>
+</html>
